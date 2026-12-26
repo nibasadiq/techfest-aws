@@ -12,6 +12,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.11.4
+      - run: mkdir -p ~/.ssh && ssh-keygen -t ed25519 -f ~/.ssh/techfest_key -N ""
       - run: terraform fmt -check
       - run: terraform init -backend=false
       - run: terraform validate
