@@ -1,0 +1,31 @@
+---
+- name: Configure Tech Fest web servers
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Refresh package list
+      ansible.builtin.apt:
+        update_cache: true
+      changed_when: false
+
+    - name: Upgrade packages
+      ansible.builtin.apt:
+        upgrade: dist
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Copy the Tech Fest page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
